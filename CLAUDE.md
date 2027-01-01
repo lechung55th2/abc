@@ -13,7 +13,7 @@ Repo của phiên "1% better" (cloud). Chủ nhắn việc qua bot Telegram boca
 | 13/11 ~03:06 | Mọi phiên trên Mac mất kết nối, Tổng quản bị lưu trữ, cả sáng không ai biết | Remote Control trên Mac tắt; không có gì canh và báo |
 | 14/11 ~13:22 → 15/11 | Táo Newton và 1% better (Mac) mất kết nối, 20 phút sau khi cài giam_sat | Chưa rõ (app Claude khởi động lại hoặc mất mạng). giam_sat chỉ mở app khi app đã tắt, nên không phải thủ phạm. Lỗ hổng: giam_sat canh bot nhưng không canh các phiên Claude. 15/11 thấy lỗi thật: **Claude Code trên Mac bị đăng xuất** ("needs to sign in again") |
 | 31/12 ~14:50 → 23:30 | Mac mất kết nối khi chủ đi vắng; sau khi app Claude được mở lại, Táo Newton vẫn không lên | Thật ra: **kernel panic lúc 23:28** do Zalo Helper (Renderer), máy tự khởi động lại. Các phiên tự lên lại lúc 23:34 nhờ login item → giam_sat → `bat_phien_claude.sh` (chạy trong `screen`). |
-| 01/01 ~14:00 → 15:50 | Táo Newton "đơ" | Nó gọi skill computer-use (chủ đòi "cho quyền điều khiển máy"), chờ cấp quyền trên màn hình Mac mãi. Cloud đã interrupt và dặn không dùng computer-use. RAM Mac gần hết (Chrome). |
+| 01/01 ~14:00 → 15:50 | Táo Newton "đơ" | Nó gọi skill computer-use (chủ đòi "cho quyền điều khiển máy"), chờ cấp quyền trên màn hình Mac mãi. Cloud đã interrupt và dặn không dùng computer-use. RAM Mac gần hết (Chrome). Sau đó vẫn chậm vì **macOS chặn đọc ~/Downloads** (hộp thoại quyền Tệp và Thư mục chờ người bấm trên màn hình sau khi máy khởi động lại) → mỗi lần đọc file kẹt >10 phút. |
 
 ## Khi bot trên Mac mất kết nối
 
@@ -23,7 +23,8 @@ Repo của phiên "1% better" (cloud). Chủ nhắn việc qua bot Telegram boca
 4. **Phiên Mac đơ** (`REQUIRES_ACTION` lâu): xem `list_events`; nếu kẹt chờ quyền (vd. computer-use) thì `interrupt_session` rồi nhắn nó làm tiếp cách cũ.
 5. **Mac về nhưng Táo Newton chưa lên** (cách đã dùng 31/12): tạo phiên mới trên Mac bằng `create_session` với môi trường bridge của Mac (vd. "192.168.1.11:Điều phối", `env_013FdcvuKEHFtAsBgo1kdBcs`; tên máy có thể đổi .5 ↔ .11 khi router cấp lại IP). Giao nó: tìm lệnh từng chạy Táo Newton (`~/.zsh_history`, script giam_sat ở `~/Downloads/Project- Edit Photo/giam_sat.py`, `~/Library/LaunchAgents`) rồi mở lại trong cửa sổ Terminal mới bằng osascript, resume đúng phiên cũ, giữ Remote Control. Báo chủ mở phiên đó trên iPhone và bấm **Cho phép** khi nó hỏi. Kiểm tra lại bằng `get_session` Táo Newton (`connection_status`).
 6. `send_later`/lịch hẹn **không chạy được** trong phiên cloud này (phiên chỉ thiết bị tin cậy dùng). Đừng hứa "30 phút nữa em kiểm tra"; dặn chủ nhắn "ok" khi Mac về.
-7. Khi Mac về: chạy `bash mac/giu-may-thuc.sh` (chống ngủ, không cần sudo; gỡ bằng `bash mac/giu-may-thuc.sh go`).
+7. **Sau mỗi lần Mac khởi động lại**: có thể phải cấp lại quyền Tệp và Thư mục (Downloads) cho Terminal/claude. Chỉ người ngồi ở máy bấm được. Dấu hiệu: lệnh đọc file treo, "Interrupted system call".
+8. Khi Mac về: chạy `bash mac/giu-may-thuc.sh` (chống ngủ, không cần sudo; gỡ bằng `bash mac/giu-may-thuc.sh go`).
 
 ## Bài học, đừng lặp lại
 
@@ -46,4 +47,5 @@ Repo của phiên "1% better" (cloud). Chủ nhắn việc qua bot Telegram boca
 - [ ] giam_sat kiểm tra Claude Code còn đăng nhập (vd. `claude -p ok` lỗi auth) → nhắn Telegram báo chủ đăng nhập lại.
 - [ ] Lệnh Telegram `/molai` trong bocachua: khởi động lại app Claude và các phiên từ điện thoại.
 - [ ] Chrome mở lại đủ tab cũ: bật Chrome > Cài đặt > Khi khởi động > "Tiếp tục từ chỗ bạn đã dừng"; sau mỗi lần khởi động lại (máy hoặc /molai) thì `open -a "Google Chrome"` để tab cũ hiện lại. Không được đóng Chrome khi chỉ cần khởi động lại app Claude.
+- [ ] Bật **Chia sẻ màn hình** (Cài đặt → Chung → Chia sẻ) hoặc cài Chrome Remote Desktop: 01/01 xác nhận SSH và chia sẻ màn hình đều tắt.
 - [ ] Cài Chrome Remote Desktop trên Mac (chủ phải ngồi ở máy ~5 phút) để chủ tự sửa từ iPhone khi Mac mất Remote Control. Nhắc chủ lần tới chủ ở cạnh Mac.
